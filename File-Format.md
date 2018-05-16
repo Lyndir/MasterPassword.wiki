@@ -10,11 +10,13 @@
 
 ## Standard Properties
 
-There are three main sections:
+The following properties MUST conform to their standardized definition:
+
 - `.export`: Metadata on the export file and format.
 - `.export.format`: The version of the file format in use.  This page describes format version `1`.
 - `.export.date`: The date & time when the export file was written.
 - `.export.redacted`: If `true`, the file MUST NOT contain any clear-text secrets.  Any state must be encoded in accordance with its type.  If `false`, the file MUST contain clear-text values for every type, regardless of whether it is a stateful type or not.
+
 - `.user`: Data on the user for whom an export is made.
 - `.user.avatar`: The index of the avatar in the standard avatars list to represent the user.
 - `.user.full_name`: The user's identifier.  Should be his full legal name.
@@ -22,6 +24,7 @@ There are three main sections:
 - `.user.key_id`: The hex-encoded SHA256 of the user's master key.
 - `.user.algorithm`: The version of the Master Password algorithm implementation used to derive the user's master key.  This is also the default version for any new sites the user creates.  Currently, the latest version is `3`.
 - `.user.default_type`: The default type to use when the user creates a new site.  Currently we recommend an initial value of `17` (ie. "Generated Long Password").
+
 - `.sites`: Data for each of the user's sites.
 - `.sites.<name>`: The identifier of the site described by the object.  Should be the site's standard domain name.
 - `.sites.<name>.counter`: The generation of this site's authentication token.  Incremented by the user if he needs to invalidate the current token.  Initially `1`.
@@ -32,6 +35,7 @@ There are three main sections:
 - `.sites.<name>.login_name`: If `.export.redacted` is `true`, holds the type parameter (ie. unset for generated types, encrypted state for stateful types).  If `.export.redacted` is `false`, MUST contain the clear-text identification token for the site.
 - `.sites.<name>.uses`: The number of times the user has retrieved a token for this site.
 - `.sites.<name>.last_used`: The date & time the user has last retrieved a token for this site.
+
 - `.sites.<name>.questions`: The recovery methods for this site.
 - `.sites.<name>.questions.<keyword>`: The identifier for the recovery method.  Could be a keyword to identify a security question.
 - `.sites.<name>.questions.<keyword>.type`: The type to use for deriving the recovery token (eg. security answer) for this site.  Initially `31` (ie. "Generated Phrase").
